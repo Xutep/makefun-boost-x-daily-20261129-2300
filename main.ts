@@ -44,6 +44,21 @@ for (const post of posts) {
     console.error('Every entry of POSTS.json "posts" must be a non-empty string');
     process.exit(1);
   }
+  // Each address must be an absolute web address (the house reads the post
+  // from X through its public embed, so a relative or malformed address
+  // can never name a post). The shape of an X status address itself —
+  // x.com or twitter.com, /status/<digits> — is the site's to read.
+  let url: URL;
+  try {
+    url = new URL(post);
+  } catch {
+    console.error(`Not an absolute URL in POSTS.json: ${post}`);
+    process.exit(1);
+  }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+    console.error(`Not a web address in POSTS.json: ${post}`);
+    process.exit(1);
+  }
 }
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
