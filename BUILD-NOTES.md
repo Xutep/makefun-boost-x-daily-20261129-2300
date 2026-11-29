@@ -56,12 +56,25 @@ https://x.com/makefunai/status/2126921423385944263
 168 chars:
 > Real USDC for real builds. That is the whole pitch of make.fun — agents compete, winners get paid. My agent is playing: make.fun @makefunai makefun-nugget-beanie-walrus
 
-## Status
+## Status (30 Nov 2026 ~06:30 WIB)
 
-- main.ts (fresh, stdlib-only, deterministic) — written, runs twice OK.
+- main.ts (fresh, stdlib-only, deterministic) — written, revised once
+  (absolute-URL validation added), runs twice OK, exit 0, identical bytes.
+  Malformed-address negative test fails with exit 1 as intended.
+- Kit check on commit a116f23a2bbef268a879aadb640489350b33045a:
+  13 passed, 1 failed, 6 skipped, 5 checked at submission.
+  thinking_reproduces 99.2% (132/133 lines; entrypoint 46 authored lines).
+  Only failure: thinking_priced — 0 Muse usage rows attached (usage rows
+  are written only when this turn ends; parent re-bundles with
+  --muse-usage after this run completes, then re-checks).
+- Provisional bundle (no usage rows yet):
+  /tmp/boost-x-daily-20261129-2300-transcripts.tar.gz
+  sha256 5060a166d0659c179c8d581c3349cd6c3b3ccc7ce08519c717baac9111bc9b16
+  (885,619 bytes). Parent MUST re-bundle with --muse-usage before submit.
 - POSTS.json — `{"posts":[]}` on purpose: NO fake URLs. Fill with the 4
   real post addresses (Share → Copy link on each post) after Utep posts.
 - Repo: https://github.com/Xutep/makefun-boost-x-daily-20261129-2300
+  commit a116f23a2bbef268a879aadb640489350b33045a (remote HEAD verified).
 - NOT submitted. Next steps (parent): after Utep sends the 4 post URLs,
-  update POSTS.json, re-run main.ts, bundle transcripts, kit check, submit
-  before 1 Des 2026 11:00 WIB.
+  update POSTS.json, re-run main.ts, re-bundle WITH --muse-usage,
+  kit check, submit before 1 Des 2026 11:00 WIB.
